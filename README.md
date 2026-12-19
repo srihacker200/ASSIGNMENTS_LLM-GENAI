@@ -1,47 +1,61 @@
-# Mini Project 1: AI Text Summarizer
+# Week 3: Embeddings, Semantic Search and RAG
 
-A Python/Google Colab notebook that summarizes long text using the Hugging Face `sshleifer/distilbart-cnn-12-6` text-generation/summarization model.
+This project implements document retrieval and question answering for a
+text-based PDF. It uses:
 
-## Required features
+- `pypdf` for PDF text and page extraction
+- TF-IDF word embeddings and cosine similarity for semantic retrieval
+- Page-aware overlapping chunks
+- A strict evidence check that returns the required not-found response
+- Streamlit for the interactive chat interface
 
-- Accepts text entered by the user
-- Supports short, medium, and custom summary lengths
-- Handles empty input with a clear validation message
-- Rejects input longer than 10,000 characters
-- Includes five factual examples and evaluation results
-- Documents the model, prompts, and limitations
+## Features
 
-## How to run
+- Load the included `sample_study_notes.pdf` or upload another text PDF
+- Ask questions in plain language
+- Retrieve relevant passages with similarity scores
+- Display answer sources with PDF page numbers
+- Test 500-character and 1000-character chunk sizes
+- Return `I could not find this in the document` when evidence is insufficient
 
-### Google Colab
-
-1. Open `AI_Text_Summarizer.ipynb` in Google Colab.
-2. Run all cells from top to bottom.
-3. Install dependencies when prompted.
-4. Enter source text in the input cell.
-5. Choose a summary length and generate the summary.
-
-### Local Jupyter
+## Run locally
 
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
-pip install -r requirements.txt
-jupyter notebook
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-Open `AI_Text_Summarizer.ipynb` and run all cells.
+Open the local URL shown by Streamlit.
 
-## Model
+## Run in Google Colab
 
-The notebook uses `sshleifer/distilbart-cnn-12-6`, a Hugging Face summarization model based on DistilBART. No API key or paid API account is required.
+Upload `rag_core.py`, `app.py`, `sample_study_notes.pdf`, and
+`requirements.txt` to Colab, install requirements, then use:
 
-## Evaluation
+```python
+!pip install -r requirements.txt
+!streamlit run app.py &>/content/streamlit.log &
+```
 
-The notebook evaluates five sample texts and records the source, generated summary, and factual-accuracy result. Accuracy is reviewed by checking whether generated statements are supported by the source text.
+## Files
 
-## Project files
+- `app.py`: Streamlit question-answer interface
+- `rag_core.py`: PDF extraction, chunking, embeddings, and retrieval
+- `week3_evaluation.py`: ten-question retrieval comparison
+- `week3_sample_answers.py`: sample answers and page references
+- `sample_study_notes.pdf`: included test study document
+- `requirements.txt`: project dependencies
 
-- `AI_Text_Summarizer.ipynb` — complete implementation and evaluation
-- `requirements.txt` — Python dependencies
-- `.gitignore` — local environment and cache exclusions
+## Assignment 3 evaluation
+
+Run:
+
+```bash
+python week3_evaluation.py
+```
+
+This creates `retrieval_evaluation.csv` and compares both chunk sizes for
+ten questions. The table records the highest page, similarity, and whether
+the retrieved passages contain the answer.

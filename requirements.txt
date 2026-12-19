@@ -1,4 +1,5 @@
-notebook
-transformers
-torch
-sentencepiece
+streamlit
+pypdf
+scikit-learn
+pandas
+reportlab
